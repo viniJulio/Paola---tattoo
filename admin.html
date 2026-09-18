@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel administrativo — Paola Tattoo & Piercing</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <span class="eyebrow">Paola Tattoo &amp; Piercing</span>
+    <h1>Painel administrativo</h1>
+    <p>Digite a senha para gerenciar a agenda e os pedidos.</p>
+    <form id="login-form">
+      <div class="form-field">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" name="senha" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">Entrar</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="admin-shell" id="admin-shell" hidden>
+  <header class="admin-topbar">
+    <div class="logo-mini">Paola<small>Painel administrativo</small></div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-tab="agenda">Agenda</button>
+      <button class="admin-tab-btn" data-tab="pedidos">Pedidos</button>
+    </div>
+    <div class="admin-topbar-right">
+      <a href="index.html" style="font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(248,245,240,0.7);">Ver site ↗</a>
+      <button class="admin-logout-btn" id="logout-btn">Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- ---------- Tab: Agenda ---------- -->
+    <section class="admin-panel" id="panel-agenda">
+      <div class="admin-panel-head">
+        <div>
+          <h2>Agenda</h2>
+          <p>Clique em um dia para marcar como disponível, ocupado ou sem atendimento.</p>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="calendar-card">
+          <div class="calendar-head">
+            <button class="calendar-nav-btn" id="cal-prev" aria-label="Mês anterior">←</button>
+            <h3 id="cal-head">—</h3>
+            <button class="calendar-nav-btn" id="cal-next" aria-label="Próximo mês">→</button>
+          </div>
+          <div class="calendar-weekdays" id="cal-weekdays"></div>
+          <div class="calendar-grid" id="cal-grid"></div>
+          <div class="calendar-legend">
+            <span><span class="dot dot--disponivel"></span>Disponível</span>
+            <span><span class="dot dot--ocupado"></span>Ocupado</span>
+            <span><span class="dot dot--bloqueado"></span>Sem atendimento</span>
+          </div>
+        </div>
+
+        <div class="day-editor" id="day-editor">
+          <p class="day-editor-empty">Selecione um dia no calendário para editar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Tab: Pedidos ---------- -->
+    <section class="admin-panel" id="panel-pedidos" hidden>
+      <div class="admin-panel-head">
+        <div>
+          <h2>Pedidos</h2>
+          <p>Cadastre os agendamentos fechados pelo WhatsApp ou Instagram.</p>
+        </div>
+        <button class="btn btn--primary btn--sm" id="novo-pedido-btn">+ Novo pedido</button>
+      </div>
+
+      <div class="pedido-form-panel" id="pedido-form-panel" hidden>
+        <h3 id="pedido-form-title">Novo pedido</h3>
+        <form id="pedido-form">
+          <input type="hidden" id="pedido-id">
+          <div class="pedido-form-grid">
+            <div class="form-field">
+              <label for="pedido-nome">Nome do cliente</label>
+              <input type="text" id="pedido-nome" required>
+            </div>
+            <div class="form-field">
+              <label for="pedido-whatsapp">WhatsApp</label>
+              <input type="text" id="pedido-whatsapp" placeholder="(00) 00000-0000">
+            </div>
+            <div class="form-field">
+              <label for="pedido-servico">Serviço</label>
+              <select id="pedido-servico">
+                <option value="Tatuagem">Tatuagem</option>
+                <option value="Piercing">Piercing</option>
+                <option value="Pacote para festa / despedida de solteira">Pacote para festa / despedida de solteira</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pedido-data">Data</label>
+              <input type="date" id="pedido-data" required>
+            </div>
+            <div class="form-field">
+              <label for="pedido-status">Status</label>
+              <select id="pedido-status">
+                <option value="pendente">Pendente</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="concluido">Concluído</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+            <div class="form-field span-2">
+              <label for="pedido-observacoes">Observações</label>
+              <textarea id="pedido-observacoes" placeholder="Referências, tamanho, local do corpo, combinados..."></textarea>
+            </div>
+            <div class="span-2 checkbox-field">
+              <input type="checkbox" id="pedido-marcar-ocupado" checked>
+              <label for="pedido-marcar-ocupado">Marcar esse dia como ocupado na agenda</label>
+            </div>
+          </div>
+          <div class="pedido-form-actions">
+            <button type="submit" class="btn btn--primary btn--sm">Salvar pedido</button>
+            <button type="button" class="btn btn--outline btn--sm" id="cancelar-pedido-btn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="pedidos-toolbar">
+        <span id="pedidos-count" style="color:var(--ink-faint); font-size:0.82rem;"></span>
+      </div>
+
+      <div class="pedidos-table-wrap">
+        <table class="pedidos-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Cliente</th>
+              <th>WhatsApp</th>
+              <th>Serviço</th>
+              <th>Status</th>
+              <th>Observações</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pedidos-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="pedidos-empty" hidden>Nenhum pedido cadastrado ainda.</div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/calendar.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* ============================================
+   Painel administrativo — Paola Tattoo & Piercing
+   ============================================ */
+
+body { background: var(--bg); }
+
+/* ---------- Login ---------- */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.login-screen[hidden] { display: none; }
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 48px 40px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 80px -20px rgba(179, 87, 122, 0.3);
+}
+.login-card .eyebrow { display: block; }
+.login-card h1 { font-size: 1.9rem; margin-bottom: 20px; }
+.login-error {
+  color: var(--ocupado);
+  font-size: 0.82rem;
+  margin-top: 12px;
+  min-height: 1.2em;
+}
+
+/* ---------- Shell / topbar ---------- */
+.admin-shell[hidden] { display: none; }
+
+.admin-topbar {
+  background: rgba(36, 32, 28, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(248, 245, 240, 0.1);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 76px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.admin-topbar .logo-mini {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.4rem;
+}
+.admin-topbar .logo-mini small {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 240, 0.5);
+}
+.admin-tabs { display: flex; gap: 8px; }
+.admin-tab-btn {
+  background: transparent;
+  border: 1px solid rgba(248, 245, 240, 0.22);
+  color: rgba(248, 245, 240, 0.68);
+  padding: 9px 20px;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.admin-tab-btn:hover { border-color: var(--accent); color: var(--bg); }
+.admin-tab-btn.active {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--bg);
+}
+.admin-topbar-right { display: flex; align-items: center; gap: 20px; }
+.admin-logout-btn {
+  background: transparent;
+  border: 1px solid rgba(248, 245, 240, 0.22);
+  color: rgba(248, 245, 240, 0.7);
+  padding: 9px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.admin-logout-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.admin-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 28px 100px;
+}
+.admin-panel[hidden] { display: none; }
+.admin-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.admin-panel-head h2 { margin-bottom: 6px; }
+.admin-panel-head p { margin: 0; }
+
+/* ---------- Agenda tab ---------- */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  align-items: start;
+}
+.day-editor {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 28px;
+  position: sticky;
+  top: 96px;
+}
+.day-editor h4 { margin-bottom: 4px; }
+.day-editor .muted { color: var(--ink-faint); font-size: 0.8rem; margin-bottom: 22px; }
+.status-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 0.15s ease;
+}
+.status-option input { accent-color: var(--accent); }
+.status-option.checked { border-color: var(--accent); background: var(--accent-soft); }
+.day-editor-actions { display: flex; gap: 10px; margin-top: 4px; }
+.day-editor-empty { color: var(--ink-faint); font-family: var(--serif); font-style: italic; font-size: 0.95rem; }
+
+.form-field-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.form-field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.form-field-label-row .muted { color: var(--ink-faint); font-style: italic; font-family: var(--serif); }
+#dia-usar-padrao {
+  color: var(--accent);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#dia-usar-padrao:hover { color: var(--accent-dark); }
+.horario-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+.horario-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+.horario-chip--removable { cursor: pointer; }
+.horario-chip--removable:hover { background: var(--accent); color: #fff; }
+.horario-chip b { font-weight: 400; opacity: 0.7; }
+.horario-add-row {
+  display: flex;
+  gap: 8px;
+}
+.horario-add-row input[type="time"] {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+/* ---------- Pedidos tab ---------- */
+.pedidos-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pedido-form-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.pedido-form-panel[hidden] { display: none; }
+.pedido-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.pedido-form-grid .span-2 { grid-column: 1 / -1; }
+.pedido-form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.checkbox-field input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.pedidos-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+table.pedidos-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.pedidos-table th,
+.pedidos-table td {
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pedidos-table th {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: var(--bg-alt);
+}
+.pedidos-table td.wrap { white-space: normal; max-width: 220px; }
+.pedidos-table tbody tr:last-child td { border-bottom: none; }
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status-pill--pendente { background: #f1e4d3; color: #8a5a2b; }
+.status-pill--confirmado { background: #dcebe1; color: #2f5f47; }
+.status-pill--concluido { background: #e4e1db; color: #5c5650; }
+.status-pill--cancelado { background: #f3dede; color: #a33b3b; }
+
+.row-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-right: 14px;
+  padding: 0;
+}
+.row-actions button:hover { color: var(--accent); }
+.row-actions button.danger:hover { color: var(--ocupado); }
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--ink-faint);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  padding: 13px 26px;
+  font-size: 0.82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .day-editor { position: static; }
+}
+@media (max-width: 640px) {
+  .admin-topbar { flex-wrap: wrap; height: auto; padding: 14px 18px; gap: 12px; }
+  .admin-main { padding: 32px 16px 80px; }
+  .pedido-form-grid { grid-template-columns: 1fr; }
+}
