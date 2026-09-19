@@ -555,6 +555,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
+.portfolio-grid--4col { grid-template-columns: repeat(4, 1fr); }
 .portfolio-item {
   aspect-ratio: 1/1;
   position: relative;
@@ -988,4 +989,19 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   .calendar-head h3 { min-width: 0; font-size: 1.3rem; }
   .calendar-weekdays span { font-size: 0.56rem; }
   .calendar-day { font-size: 0.7rem; }
+
+  /* Botões flutuantes lado a lado (menores) em vez de empilhados,
+     pra ocupar menos altura fixa por cima do conteúdo ao rolar. */
+  .wa-float, .ig-float {
+    width: 46px;
+    height: 46px;
+    bottom: 16px;
+  }
+  .wa-float { right: 16px; }
+  .ig-float { right: 70px; bottom: 16px; }
+  .wa-float svg { width: 21px; height: 21px; }
+  .ig-float svg { width: 19px; height: 19px; }
+
+  /* Área de toque do menu hambúrguer maior (mínimo recomendado ~44px). */
+  .nav-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 }
