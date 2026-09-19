@@ -759,6 +759,26 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 .wa-float:hover { transform: scale(1.08); }
 .wa-float svg { width: 26px; height: 26px; fill: #fff; }
 
+/* ---------- Floating Instagram button ---------- */
+.ig-float {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 60;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+.ig-float:hover { transform: scale(1.08); }
+.ig-float svg { width: 24px; height: 24px; fill: #fff; }
+
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
   padding: 56px 0 76px;
