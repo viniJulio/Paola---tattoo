@@ -761,7 +761,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
-  padding: 72px 0 56px;
+  padding: 56px 0 76px;
   text-align: center;
   background: var(--ink);
   color: var(--bg);
