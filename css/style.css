@@ -960,6 +960,28 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .agenda-grid { grid-template-columns: 1fr; }
   .day-detail-card { position: static; }
+
+  /* Botões flutuantes lado a lado (menores) e só aparecem após rolar —
+     a partir daqui o hero já vira coluna única e fica alto o bastante
+     pra alcançar essa faixa mesmo sem rolar a página. */
+  .wa-float, .ig-float {
+    width: 46px;
+    height: 46px;
+    bottom: 16px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .wa-float.is-visible, .ig-float.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .wa-float { right: 16px; }
+  .ig-float { right: 70px; bottom: 16px; }
+  .wa-float svg { width: 21px; height: 21px; }
+  .ig-float svg { width: 19px; height: 19px; }
 }
 
 @media (max-width: 640px) {
@@ -989,27 +1011,6 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   .calendar-head h3 { min-width: 0; font-size: 1.3rem; }
   .calendar-weekdays span { font-size: 0.56rem; }
   .calendar-day { font-size: 0.7rem; }
-
-  /* Botões flutuantes lado a lado (menores) em vez de empilhados,
-     pra ocupar menos altura fixa por cima do conteúdo ao rolar. */
-  .wa-float, .ig-float {
-    width: 46px;
-    height: 46px;
-    bottom: 16px;
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-  .wa-float.is-visible, .ig-float.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-  .wa-float { right: 16px; }
-  .ig-float { right: 70px; bottom: 16px; }
-  .wa-float svg { width: 21px; height: 21px; }
-  .ig-float svg { width: 19px; height: 19px; }
 
   /* Área de toque do menu hambúrguer maior (mínimo recomendado ~44px). */
   .nav-toggle { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }

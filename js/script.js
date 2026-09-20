@@ -14,15 +14,19 @@ if (navToggle && navLinks) {
 }
 
 // ---------- Botões flutuantes: só aparecem após rolar um pouco ----------
-// (evita tampar o texto do hero logo na primeira dobra no mobile)
+// (evita tampar o texto do hero logo na primeira dobra em telas estreitas;
+// o limiar acompanha a altura real do hero, que varia com a largura da tela)
 const floatButtons = document.querySelectorAll(".wa-float, .ig-float");
 if (floatButtons.length) {
+  const heroEl = document.querySelector(".hero, .page-hero");
+  const getThreshold = () => (heroEl ? heroEl.offsetHeight * 0.7 : 280);
   const toggleFloatButtons = () => {
-    const show = window.scrollY > 280;
+    const show = window.scrollY > getThreshold();
     floatButtons.forEach((btn) => btn.classList.toggle("is-visible", show));
   };
   toggleFloatButtons();
   window.addEventListener("scroll", toggleFloatButtons, { passive: true });
+  window.addEventListener("resize", toggleFloatButtons);
 }
 
 // ---------- Portfolio filter ----------
