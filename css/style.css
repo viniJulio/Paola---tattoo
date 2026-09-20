@@ -951,9 +951,8 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero .container { grid-template-columns: 1fr; }
-  .hero-visual { order: -1; aspect-ratio: 16/10; }
+  .hero-visual { order: -1; }
   .about { grid-template-columns: 1fr; }
-  .about-photo { aspect-ratio: 16/9; }
   .grid-3, .packages, .testimonials { grid-template-columns: 1fr 1fr; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-wrap { grid-template-columns: 1fr; gap: 50px; }
