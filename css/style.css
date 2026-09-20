@@ -996,6 +996,15 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
     width: 46px;
     height: 46px;
     bottom: 16px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .wa-float.is-visible, .ig-float.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
   }
   .wa-float { right: 16px; }
   .ig-float { right: 70px; bottom: 16px; }

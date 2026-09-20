@@ -13,6 +13,18 @@ if (navToggle && navLinks) {
   });
 }
 
+// ---------- Botões flutuantes: só aparecem após rolar um pouco ----------
+// (evita tampar o texto do hero logo na primeira dobra no mobile)
+const floatButtons = document.querySelectorAll(".wa-float, .ig-float");
+if (floatButtons.length) {
+  const toggleFloatButtons = () => {
+    const show = window.scrollY > 280;
+    floatButtons.forEach((btn) => btn.classList.toggle("is-visible", show));
+  };
+  toggleFloatButtons();
+  window.addEventListener("scroll", toggleFloatButtons, { passive: true });
+}
+
 // ---------- Portfolio filter ----------
 const filterButtons = document.querySelectorAll(".filter-btn");
 const portfolioItems = document.querySelectorAll(".portfolio-item");
