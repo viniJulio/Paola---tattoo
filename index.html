@@ -6,7 +6,7 @@
 <title>Paola Tattoo & Piercing — Estúdio de Tatuagem e Piercing</title>
 <meta name="description" content="Paola Tattoo & Piercing — tatuagens autorais, piercing e pacotes especiais para despedidas de solteira e festas de casamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,47 +31,100 @@
 </header>
 
 <section class="hero">
-  <div class="container">
-    <div>
-      <span class="eyebrow">Estúdio autoral</span>
-      <h1>Arte na pele,<br>estilo em cada traço.</h1>
-      <p>Paola é tatuadora e body piercer, especializada em transformar ideias em tatuagens autorais e piercings com técnica e delicadeza. Cada trabalho é único — assim como você.</p>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow--plain"><i class="pulse" aria-hidden="true"></i>&nbsp;Estúdio autoral</span>
+      <h1 class="hero-title">
+        <span class="line">Arte na pele,</span>
+        <span class="line">estilo em <em>cada traço<svg class="scribble" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 11 C 38 3, 84 15, 132 8 S 214 4, 257 11"/></svg></em>.</span>
+      </h1>
+      <p class="hero-lead">Paola é tatuadora e body piercer, especializada em transformar ideias em tatuagens autorais e piercings com técnica e delicadeza. Cada trabalho é único — assim como você.</p>
       <div class="hero-actions">
         <a href="portfolio.html" class="btn btn--primary">Ver portfólio</a>
         <a href="servicos.html" class="btn btn--outline">Conhecer serviços</a>
       </div>
+      <ul class="hero-facts">
+        <li><strong>5 anos</strong>de tatuagem</li>
+        <li><strong>Fineline</strong>especialidade</li>
+        <li><strong>Ao vivo</strong>casamentos e eventos</li>
+      </ul>
     </div>
+
     <div class="hero-visual">
-      <img src="assets/paola-hero.jpg" alt="Paola, tatuadora, mostrando suas tatuagens autorais">
+      <div class="hero-frame">
+        <img src="assets/paola-sobre.jpg" alt="Retrato em preto e branco de Paola, de olhos fechados, mostrando as tatuagens dos braços e os piercings da orelha e do nariz">
+      </div>
+      <svg class="hero-badge" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="badge-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="#bd2a1f"/>
+        <g class="ring">
+          <text font-family="DM Mono, monospace" font-size="9.5" fill="currentColor" letter-spacing="1.4">
+            <textPath href="#badge-circle" textLength="270" lengthAdjust="spacing">FINELINE • AUTORAL • PIERCING • FESTAS •</textPath>
+          </text>
+        </g>
+        <path fill="currentColor" d="M60 44 L65 55 L76 60 L65 65 L60 76 L55 65 L44 60 L55 55 Z"/>
+      </svg>
+      <span class="hero-note">traço fino,<br>história grande</span>
+      <span class="reg reg--a" aria-hidden="true"></span>
+      <span class="reg reg--b" aria-hidden="true"></span>
     </div>
   </div>
 </section>
 
+<div class="marquee-wrap" aria-label="Estilos e serviços: fineline, blackwork, realismo, old school, aquarela, geométrica, cover-up, piercing, festas e despedidas">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Fineline</span>
+      <span class="marquee-item">Blackwork</span>
+      <span class="marquee-item">Realismo</span>
+      <span class="marquee-item">Old school</span>
+      <span class="marquee-item">Aquarela</span>
+      <span class="marquee-item">Geométrica</span>
+      <span class="marquee-item">Cover-up</span>
+      <span class="marquee-item">Piercing</span>
+      <span class="marquee-item">Festas &amp; despedidas</span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="marquee-item">Fineline</span>
+      <span class="marquee-item">Blackwork</span>
+      <span class="marquee-item">Realismo</span>
+      <span class="marquee-item">Old school</span>
+      <span class="marquee-item">Aquarela</span>
+      <span class="marquee-item">Geométrica</span>
+      <span class="marquee-item">Cover-up</span>
+      <span class="marquee-item">Piercing</span>
+      <span class="marquee-item">Festas &amp; despedidas</span>
+    </div>
+  </div>
+</div>
+
 <section class="section">
   <div class="container about">
-    <div class="about-photo">
-      <img src="assets/paola-sobre.jpg" alt="Paola, tatuadora e body piercer">
-    </div>
+    <figure class="about-photo">
+      <img src="assets/paola-hero.jpg" alt="Paola sentada em um sofá claro, sorrindo, com as tatuagens do braço e da perna à mostra">
+      <figcaption>Paola Menon</figcaption>
+    </figure>
     <div>
       <span class="eyebrow">Sobre a artista</span>
-      <h2>Cada pele conta uma história.</h2>
+      <h2>Cada pele conta <em>uma história.</em></h2>
       <p>Paola Menon, 30 anos, é tatuadora há 5 anos e especialista em traços finos — fineline. Seu trabalho é guiado por delicadeza, precisão e agilidade na finalização, sem nunca abrir mão da qualidade.</p>
       <p>Ao longo da trajetória, se destacou por levar a arte da tatuagem para dentro de casamentos e eventos, transformando momentos especiais em memórias eternas na pele. Mais do que técnica, é sobre proporcionar uma experiência leve, segura e marcante.</p>
-      <p style="font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--ink);">"Acredito que cada tatuagem conta uma história — e é uma honra ser a artista que ajuda a eternizá-la."</p>
+      <p class="pullquote">Acredito que cada tatuagem conta uma história — e é uma honra ser a artista que ajuda a eternizá-la.</p>
       <div class="signature">Paola Menon</div>
     </div>
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section section--dark">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Nos bastidores</span>
-      <h2>Um pouco do dia a dia</h2>
+      <h2>Um pouco do <em>dia a dia</em></h2>
       <p>Do estúdio aos grandes dias — tatuando histórias por onde passa.</p>
     </div>
     <figure class="bastidor-feature">
       <img src="assets/paola-casamento.jpg" alt="Paola tatuando uma noiva ao vivo no dia do seu casamento">
+      <span class="live"><i class="pulse" aria-hidden="true"></i>Ao vivo · Casamento</span>
       <figcaption>Tatuando ao vivo no dia do casamento — levando a arte pra dentro da festa.</figcaption>
     </figure>
   </div>
@@ -99,7 +152,7 @@
       </div>
       <div class="card">
         <span class="num">03</span>
-        <h3>Festas & Despedidas</h3>
+        <h3>Festas &amp; Despedidas</h3>
         <p>Pacotes de tatuagem por quantidade para despedidas de solteira, casamentos e eventos em grupo.</p>
         <a class="card-link" href="servicos.html#festas">Ver pacotes →</a>
       </div>
@@ -111,16 +164,29 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Trabalhos recentes</span>
-      <h2>Um pouco do portfólio</h2>
+      <h2>Um pouco do <em>portfólio</em></h2>
     </div>
-    <div class="portfolio-grid portfolio-grid--4col">
-      <div class="portfolio-item"><div class="ph">tatuagem 01</div></div>
-      <div class="portfolio-item"><div class="ph">piercing 01</div></div>
-      <div class="portfolio-item"><div class="ph">tatuagem 02</div></div>
-      <div class="portfolio-item"><div class="ph">tatuagem 03</div></div>
-    </div>
-    <div style="text-align:center; margin-top:44px;">
-      <a href="portfolio.html" class="btn btn--outline">Ver portfólio completo</a>
+    <div class="flash-board">
+      <a href="portfolio.html" class="flash-item">
+        <div class="flash-photo"><img src="assets/tattoo-realismo-indigena.jpg" alt="Tatuagem realista colorida, retrato indígena" loading="lazy"></div>
+        <div class="flash-label"><b>Nº 01</b><span>Realismo</span></div>
+      </a>
+      <a href="portfolio.html" class="flash-item">
+        <div class="flash-photo"><img src="assets/tattoo-fineline-dino.jpg" alt="Tatuagem fineline de dinossauro e cachorro" loading="lazy"></div>
+        <div class="flash-label"><b>Nº 02</b><span>Fineline</span></div>
+      </a>
+      <a href="portfolio.html" class="flash-item">
+        <div class="flash-photo"><img src="assets/tattoo-blackwork-cartoon.jpg" alt="Tatuagem blackwork cartoon" loading="lazy"></div>
+        <div class="flash-label"><b>Nº 03</b><span>Blackwork</span></div>
+      </a>
+      <div class="flash-cta">
+        <span class="hand">tem muito mais por aqui</span>
+        <h3>Cada traço, <em>uma história</em> nova.</h3>
+        <div class="hero-actions">
+          <a href="portfolio.html" class="btn btn--primary">Ver portfólio completo</a>
+          <a href="https://www.instagram.com/paolamenonn/" target="_blank" rel="noopener" class="btn btn--outline">@paolamenonn</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -129,19 +195,19 @@
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Quem já veio</span>
-      <h2>Depoimentos</h2>
+      <h2><em>Depoimentos</em></h2>
     </div>
     <div class="testimonials">
       <div class="testimonial">
-        <p>"Superou todas as expectativas, super atenciosa e cuidadosa em cada detalhe."</p>
+        <p>Superou todas as expectativas, super atenciosa e cuidadosa em cada detalhe.</p>
         <div class="who">— Depoimento em breve</div>
       </div>
       <div class="testimonial">
-        <p>"Fizemos a despedida de solteira com o pacote em grupo, foi incrível."</p>
+        <p>Fizemos a despedida de solteira com o pacote em grupo, foi incrível.</p>
         <div class="who">— Depoimento em breve</div>
       </div>
       <div class="testimonial">
-        <p>"Ambiente limpo, organizado e resultado impecável."</p>
+        <p>Ambiente limpo, organizado e resultado impecável.</p>
         <div class="who">— Depoimento em breve</div>
       </div>
     </div>
@@ -151,9 +217,9 @@
 <section class="cta-banner">
   <div class="container">
     <span class="eyebrow">Vamos conversar?</span>
-    <h2>Sua próxima tatuagem começa com uma mensagem.</h2>
+    <h2>Sua próxima tatuagem começa com <em>uma mensagem.</em></h2>
     <p>Conte sua ideia e receba um orçamento sem compromisso.</p>
-    <a href="https://wa.me/5547992008476" target="_blank" rel="noopener" class="btn btn--whatsapp" style="margin-top:20px;">Chamar no WhatsApp</a>
+    <a href="https://wa.me/5547992008476" target="_blank" rel="noopener" class="btn btn--whatsapp">Chamar no WhatsApp</a>
   </div>
 </section>
 

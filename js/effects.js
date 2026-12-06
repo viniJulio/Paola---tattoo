@@ -1,4 +1,4 @@
-// Camada de interatividade: cursor neon, reveal ao rolar e hover magnético.
+// Camada de interatividade: cursor de máquina de tatuagem, reveal ao rolar e barra de progresso.
 // Puramente visual — não mexe em nenhuma lógica de dados do site.
 (function () {
   "use strict";
@@ -73,7 +73,7 @@
     });
 
     const hoverSelector =
-      "a, button, .card, .package, .portfolio-item, .calendar-day.is-clickable, input, select, textarea, .horario-chip--pick, .filter-btn";
+      "a, button, .card, .package, .portfolio-item, .flash-item, .calendar-day.is-clickable, input, select, textarea, .horario-chip--pick, .filter-btn";
     document.addEventListener("mouseover", (e) => {
       if (e.target.closest && e.target.closest(hoverSelector)) wrap.classList.add("is-active");
     });
@@ -87,6 +87,7 @@
     ".section-head", ".card", ".package", ".testimonial", ".portfolio-item",
     ".about-photo", ".about > div:last-child", ".contact-wrap > div",
     ".calendar-card", ".day-detail-card", ".info-list", ".hero-visual",
+    ".flash-item", ".flash-cta", ".bastidor-feature",
   ];
   const revealEls = document.querySelectorAll(revealSelectors.join(","));
 
@@ -103,8 +104,12 @@
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target);
+              const el = entry.target;
+              el.classList.add("is-visible");
+              io.unobserve(el);
+              // o atraso escalonado só vale para a entrada; depois some,
+              // senão atrasaria também o hover do elemento
+              setTimeout(() => { el.style.transitionDelay = ""; }, 1200);
             }
           });
         },
@@ -116,18 +121,16 @@
     }
   }
 
-  // ---------- Hover magnético (cards puxam levemente na direção do mouse) ----------
-  if (isFinePointer && !prefersReducedMotion) {
-    document.querySelectorAll(".card, .package").forEach((el) => {
-      el.addEventListener("mousemove", (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        el.style.transform = `translate(${x * 0.04}px, ${y * 0.04}px)`;
-      });
-      el.addEventListener("mouseleave", () => {
-        el.style.transform = "";
-      });
-    });
-  }
+  // ---------- Barra de progresso de leitura ----------
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty("--p", max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
+  };
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
 })();
