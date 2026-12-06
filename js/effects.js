@@ -12,10 +12,12 @@
 
     // Ícone real (svgrepo.com) — viewBox 0 0 459.82 459.82. Ponta da agulha em
     // (19.48, 387.65); bobina/clipe do outro lado em ~(432, 76) → ângulo base ~143°.
+    // Tamanho 64px → a ponta fica em (2.7, 54) px; left/top negativos e
+    // transform-origin abaixo usam esse mesmo ponto para a ponta cravar no mouse.
     const wrap = document.createElement("div");
     wrap.className = "cursor-machine";
     wrap.innerHTML = `
-      <svg class="machine-svg" width="76" height="76" viewBox="0 0 459.82 459.82" style="position:absolute; left:-3px; top:-64px; transform-origin:3px 64px;">
+      <svg class="machine-svg" width="64" height="64" viewBox="0 0 459.82 459.82" style="position:absolute; left:-2.7px; top:-54px; transform-origin:2.7px 54px;">
         <path d="M458.648,213.641l-53.128-53.128c1.471-4.246,4.284-13.429,5.426-24.395c1.9-18.255-1.774-33.442-10.608-44.271
           c0.864-1.96,1.329-4.05,1.397-6.155l12.564-3.165l1.051,6.227c0.33,1.953,2.023,3.335,3.939,3.335c0.221,0,0.445-0.019,0.67-0.057
           l28.453-4.803c2.179-0.368,3.646-2.432,3.279-4.61l-3.325-19.699c-0.177-1.046-0.762-1.979-1.626-2.594
