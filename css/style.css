@@ -1263,7 +1263,9 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   padding: 72px 0 30px;
   overflow: hidden;
 }
-/* Assinatura gigante só em contorno — traço fino */
+/* Assinatura gigante em contorno — tubo de neon vermelho.
+   drop-shadow (e não text-shadow) para o brilho seguir só o traço,
+   sem encher o miolo das letras. */
 .site-footer::before {
   content: "Paola";
   display: block;
@@ -1276,7 +1278,11 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   font-size: clamp(6rem, 21vw, 16rem);
   line-height: 0.85;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 236, 225, 0.34);
+  -webkit-text-stroke: 2px #ff4638;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 70, 56, 0.95))
+    drop-shadow(0 0 12px rgba(255, 58, 44, 0.7))
+    drop-shadow(0 0 34px rgba(255, 50, 36, 0.45));
   user-select: none;
 }
 .footer-grid {
