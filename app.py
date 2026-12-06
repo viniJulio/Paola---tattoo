@@ -14,7 +14,10 @@ HORARIO_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 DEFAULT_HORARIOS = ["10:00", "14:00", "16:00"]
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "paola.db")
+# Em produção (Render), aponte DB_PATH para um disco persistente, ex.
+# /var/data/paola.db — sem isso o banco fica na pasta do app, que é apagada
+# a cada deploy/reinício do serviço.
+DB_PATH = os.environ.get("DB_PATH") or os.path.join(BASE_DIR, "paola.db")
 
 # Troque essa senha antes de publicar o site pra Paola de verdade.
 # Pode sobrescrever definindo a variável de ambiente ADMIN_PASSWORD.
