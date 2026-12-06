@@ -1,5 +1,5 @@
 // ---------- Config: troque pelos dados reais da Paola ----------
-const WHATSAPP_NUMBER = "5547992008476"; // formato: 55 + DDD + número, sem espaços/símbolos
+const WHATSAPP_NUMBER = "5547988845885"; // formato: 55 + DDD + número, sem espaços/símbolos
 
 // ---------- Mobile nav toggle ----------
 const navToggle = document.querySelector(".nav-toggle");
