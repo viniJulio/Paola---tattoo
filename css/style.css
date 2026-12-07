@@ -23,6 +23,8 @@
   --stencil: #6a58c9;       /* roxo do decalque */
   --stencil-light: #a99cf0;
 
+  --radius-btn: 8px;        /* cantos de todos os botões */
+
   --whatsapp: #25d366;
   --disponivel: #4c7c62;
   --disponivel-bg: rgba(76, 124, 98, 0.12);
@@ -244,7 +246,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   align-items: center;
   gap: 10px;
   padding: 17px 32px;
-  border-radius: 0;
+  border-radius: var(--radius-btn);
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.16em;
@@ -570,27 +572,6 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 .reg--a { left: -34px; bottom: -4px; }
 .reg--b { right: -46px; top: -6px; }
 
-.pulse {
-  position: relative;
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-light);
-}
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--accent-light);
-  animation: ping 1.8s ease-out infinite;
-}
-@keyframes ping {
-  from { transform: scale(1); opacity: 0.9; }
-  to { transform: scale(3); opacity: 0; }
-}
-
 /* ---------- Faixa de estilos (fita inclinada) ---------- */
 .marquee-wrap {
   position: relative;
@@ -742,22 +723,6 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   width: 100%;
   display: block;
   border: 1px solid rgba(242, 236, 225, 0.18);
-}
-.bastidor-feature .live {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  background: rgba(20, 17, 15, 0.78);
-  backdrop-filter: blur(4px);
-  color: var(--bg);
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 .bastidor-feature figcaption {
   margin-top: 22px;
@@ -1049,6 +1014,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   margin-bottom: 48px;
 }
 .filter-btn {
+  border-radius: var(--radius-btn);
   background: transparent;
   border: 1px solid var(--line);
   padding: 11px 20px;
@@ -1408,6 +1374,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   text-transform: capitalize;
 }
 .calendar-nav-btn {
+  border-radius: var(--radius-btn);
   background: transparent;
   border: 1px solid var(--ink);
   width: 38px;
@@ -1524,6 +1491,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
   margin-top: 16px;
 }
 .horario-chip {
+  border-radius: var(--radius-btn);
   border: 1px solid var(--accent);
   color: var(--accent-dark);
   background: var(--accent-soft);
@@ -1647,7 +1615,7 @@ p { margin: 0 0 1em; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) {
   .hero-title .line { opacity: 1; animation: none; }
   .scribble path { stroke-dashoffset: 0; animation: none; }
-  .hero-badge .ring, .marquee-track, .pulse::after { animation: none; }
+  .hero-badge .ring, .marquee-track { animation: none; }
   .marquee { overflow: hidden; }
   .marquee-track[aria-hidden="true"] { display: none; }
 }
